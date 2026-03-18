@@ -26,7 +26,7 @@ Bash Scripting:
     * `same_country=$country` - sets a variable to the same value as `country` Note that `$` is used to access a variable
   * Naming conventions:
     * Should start with a letter or `_`
-    * Can contain letters/numbers/`_` 
+    * Can contain letters/numbers/`_`
     * Case-sensitive
     * No spaces/special characters
     * Avoid keywords
@@ -36,3 +36,5 @@ Bash Scripting:
 * Writing/Reading Files:
   * `>` - Writes output to given file. This one overwrites.
   * `>>` - Writes to a file. This one appends.
+  * `<` - Inputs given file into command. 
+  * `<<<` - redirects a string to the command.
