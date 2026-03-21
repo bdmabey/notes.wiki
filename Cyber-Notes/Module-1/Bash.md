@@ -61,3 +61,9 @@ Bash Scripting:
   * `set -x` - Bash will print every command that it executes to the terminal preceded by a `+` sign.
   * `$?` - Used to express the exit code of a command. Can check it to see if an error occurred. 0 is success.
   * `set -e` - Exits immediately if any command in the script fails.
+* Pattern Substitution
+  * `${var//pattern/replacement}` 
+    * takes the var and accepts the given pattern, replaces it with the replacement.
+    * `//` - enables it for all occurances.
+    * `/` - enables for the first occurance.
+    * e.g. `1, 2, 3, 4` if sent through to remove spaces would become: `1,2,3,4`
