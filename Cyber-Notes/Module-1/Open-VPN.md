@@ -62,12 +62,11 @@ copy .req over to CA server
 ./easy-rsa import-req <path-to-req> <name>
 ./easy-rsa sign-req client <name>
 Give crt and ca.crt to requestor.
+```
 
 Copy certs to OpenVPN directory
+
 ```
-sudo cp pki/ca.crt /etc/openvpn/server/
-sudo cp pki/private/server.key /etc/openvpn/server/
-sudo cp pki/issued/server.crt /etc/openvpn/server/
-sudo cp pki/dh.pem /etc/openvpn/server/
-sudo cp ta.key /etc/openvpn/server/
+sudo cp pki/ca.crt /etc/openvpn/server/ sudo cp pki/private/server.key /etc/openvpn/server/ sudo cp pki/issued/server.crt /etc/openvpn/server/ sudo cp pki/dh.pem /etc/openvpn/server/ sudo cp ta.key /etc/openvpn/server/
+
 ```
