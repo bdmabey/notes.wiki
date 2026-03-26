@@ -32,7 +32,8 @@ sudo apt install openvpn3
 
 <details>
 <summary>CA Cert Generation</summary>
-This gets done on the device that is going to be the openvpn server.
+
+ This gets done on the device that is going to be the openvpn server.
 
 ```
 make-cadir ~/openvpn-ca
@@ -63,10 +64,9 @@ openvpn --genkey secret ta.key
 
 <details>
 <summary>OpenVPN Server Creation</summary>
+Copy the certs to the OpenVPN server folder.
 
- Copy the certs to the OpenVPN server folder.
-
-```sudo:cp pki/ca.crt /etc/openvpn/server/
+```sudo:cp
 sudo cp pki/private/server.key /etc/openvpn/server/ 
 sudo cp pki/issued/server.crt /etc/openvpn/server/ 
 sudo cp pki/dh.pem /etc/openvpn/server/ 
@@ -117,7 +117,6 @@ echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
 
 <details>
 <summary>OpenVPN Configuration</summary>
-
 Client setup Transfer certs to client
 
 ```
@@ -163,6 +162,63 @@ Start client
 
 ```
 sudo systemctl enable --now openvpn-client@client
+```
+
+</details>
+
+
+<details>
+<summary>Openvpn3 Client</summary>
+The Server setup will be the same as above.This will be done on the server too for simplicity.
+
+1. Create the client `.ovpn` profile.
+
+```
+# This automatically builds the complete .ovpn file
+cd ~/openvpn-ca
+
+cat > ~/client1.ovpn << EOF
+client
+dev tun
+proto udp
+remote <remote ip> 1194
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+cipher AES-256-CBC
+verb 3
+key-direction 1
+
+<ca>
+$(cat pki/ca.crt)
+</ca>
+
+<cert>
+$(cat pki/issued/client1.crt)
+</cert>
+
+<key>
+$(cat pki/private/client1.key)
+</key>
+
+<tls-auth>
+$(cat ta.key)
+</tls-auth>
+EOF
+```
+
+Change out the certificates for the client you are building.
+
+2. Transfer the file to the client.
+3. Import and Connect
+
+```
+# Import profile
+openvpn3 config-import --config ~/client1.ovpn --name lab-tunnel --persistent
+
+# Start tunnel
+openvpn3 session-start --config lab-tunnel
 ```
 
 </details>
