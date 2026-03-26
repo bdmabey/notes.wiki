@@ -30,3 +30,44 @@ sudo apt update
 sudo apt install openvpn3
 ```
 
+Setup the OpenVPN Server
+
+* With openvpn and easy-rsa installed
+
+```
+make-cadir ~/openvpn-ca
+cd ~/openvpn-ca
+
+#init pki
+./easyrsa init-pki
+
+# Build CA
+./easyrsa build-ca
+
+# Generate server cert
+./easyrsa gen-req server nopass
+./easyrsa sign-req server server
+
+# Generate DH parameters
+./easyrsa gen-dh
+
+# Generate TLS auth key
+openvpn --genkey secret ta.key
+
+ON other device install openvpn/easy-rsa
+make-cadir
+init-pki
+gen-req <entityname>
+copy .req over to CA server
+./easy-rsa import-req <path-to-req> <name>
+./easy-rsa sign-req client <name>
+Give crt and ca.crt to requestor.
+
+Copy certs to OpenVPN directory
+```
+sudo cp pki/ca.crt /etc/openvpn/server/
+sudo cp pki/private/server.key /etc/openvpn/server/
+sudo cp pki/issued/server.crt /etc/openvpn/server/
+sudo cp pki/dh.pem /etc/openvpn/server/
+sudo cp ta.key /etc/openvpn/server/
+```
