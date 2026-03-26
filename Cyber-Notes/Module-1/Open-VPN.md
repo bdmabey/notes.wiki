@@ -7,11 +7,13 @@ sudo mkdir -p /etc/apt/keyrings && curl -fsSL https://packages.openvpn.net/packa
 ```
 
 2. Obtain the linux distribution-specific information and save it to DISTRO
+
 ```
 DISTRO=$(lsb_release -c -s)
 ```
 
 3. Install the proper repository:
+
 ```
 echo "deb [signed-by=/etc/apt/keyrings/openvpn.asc] https://packages.openvpn.net/openvpn3/debian $DISTRO main" | sudo tee /etc/apt/sources.list.d/openvpn-packages.list
 ```
