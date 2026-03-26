@@ -31,7 +31,7 @@ sudo apt install openvpn3
 ```
 
 <details>
-<summary>OpenVPN Configuration</summary>
+<summary>CA Cert Generation</summary>
 
 Setup the OpenVPN Server
 
@@ -76,6 +76,11 @@ sudo cp pki/issued/server.crt /etc/openvpn/server/
 sudo cp pki/dh.pem /etc/openvpn/server/ 
 sudo cp ta.key /etc/openvpn/server/
 ```
+
+</details>
+
+<details>
+<summary>OpenVPN Configuration</summary>
 
 Create server config
 
@@ -162,5 +167,4 @@ sudo systemctl enable --now openvpn-client@client
 ```
 
 </details>
-
 
