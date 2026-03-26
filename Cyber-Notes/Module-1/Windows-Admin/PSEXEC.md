@@ -46,3 +46,8 @@ Syntax Reference
 * `-nobanner` - Suppress the startup banner and copyright message.
 * `cmd` - The program to execute on the remote system.
 * `arguments` - Arguments passed to the program.
+
+Examples
+
+* `psexec -i \\<remotepc> cmd` - Runs an interactive cmd on the remote pc.
+* `psexec \\<remotepc> ipconfig /all` - Runs ipconfig on remote system but see results locally.
