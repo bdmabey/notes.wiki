@@ -30,6 +30,9 @@ sudo apt update
 sudo apt install openvpn3
 ```
 
+<details>
+<summary>OpenVPN Configuration</summary>
+
 Setup the OpenVPN Server
 
 * With openvpn and easy-rsa installed
@@ -100,18 +103,20 @@ verb 3
 ```
 
 Enable the Openvpn service
+
 ```
 sudo systemctl enable --now openvpn-server@server
 ```
 
 Enable IP forwarding
+
 ```
 sudo sysctl -w net.ipv4.ip_forward=1
 echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
 ```
 
-Client setup
-Transfer certs to client
+Client setup Transfer certs to client
+
 ```
 need server ca.crt
 need ta.key
@@ -119,6 +124,7 @@ need client.crt
 ```
 
 Create client config
+
 ```
 sudo nano /etc/openvpn/client/client.conf
 ```
@@ -141,6 +147,7 @@ verb 3
 ```
 
 Copy certs to Openvpn directory
+
 ```
 sudo cp ~/ca.crt /etc/openvpn/client/
 sudo cp ~/client1.crt /etc/openvpn/client/
@@ -149,6 +156,11 @@ sudo cp ~/ta.key /etc/openvpn/client/
 ```
 
 Start client
+
 ```
 sudo systemctl enable --now openvpn-client@client
 ```
+
+</details>
+
+
