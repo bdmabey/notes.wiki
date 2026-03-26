@@ -32,7 +32,8 @@ sudo apt install openvpn3
 
 <details>
 <summary>CA Cert Generation</summary>
-This gets done on the device that is going to be the openvpn server.
+
+ This gets done on the device that is going to be the openvpn server.
 
 ```
 make-cadir ~/openvpn-ca
@@ -63,20 +64,21 @@ openvpn --genkey secret ta.key
 
 <details>
 <summary>OpenVPN Server Creation</summary>
-Copy the certs to the OpenVPN server folder.
-```
-sudo cp pki/ca.crt /etc/openvpn/server/ 
+ Copy the certs to the OpenVPN server folder. 
+
+``` sudo cp pki/ca.crt /etc/openvpn/server/ 
 sudo cp pki/private/server.key /etc/openvpn/server/ 
 sudo cp pki/issued/server.crt /etc/openvpn/server/ 
 sudo cp pki/dh.pem /etc/openvpn/server/ 
-sudo cp ta.key /etc/openvpn/server/
+sudo cp ta.key /etc/openvpn/server/ 
 ```
-</details>
 
+</details>
 
 <details>
 <summary>OpenVPN Configuration</summary>
-Create server config
+
+ Create server config
 
 ```
 sudo nano /etc/openvpn/server/server.conf
