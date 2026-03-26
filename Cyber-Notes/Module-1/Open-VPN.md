@@ -75,6 +75,7 @@ sudo cp ta.key /etc/openvpn/server/
 ```
 
 Create server config
+
 ```
 sudo nano /etc/openvpn/server/server.conf
 ```
@@ -96,4 +97,58 @@ persist-key
 persist-tun
 status /var/log/openvpn/openvpn-status.log
 verb 3
+```
+
+Enable the Openvpn service
+```
+sudo systemctl enable --now openvpn-server@server
+```
+
+Enable IP forwarding
+```
+sudo sysctl -w net.ipv4.ip_forward=1
+echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
+```
+
+Client setup
+Transfer certs to client
+```
+need server ca.crt
+need ta.key
+need client.crt
+```
+
+Create client config
+```
+sudo nano /etc/openvpn/client/client.conf
+```
+
+```
+client
+dev tun
+proto udp
+remote 192.168.1.100 1194   # VM1 IP
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+ca ca.crt
+cert client1.crt
+key client1.key
+tls-auth ta.key 1
+cipher AES-256-CBC
+verb 3
+```
+
+Copy certs to Openvpn directory
+```
+sudo cp ~/ca.crt /etc/openvpn/client/
+sudo cp ~/client1.crt /etc/openvpn/client/
+sudo cp ~/client1.key /etc/openvpn/client/
+sudo cp ~/ta.key /etc/openvpn/client/
+```
+
+Start client
+```
+sudo systemctl enable --now openvpn-client@client
 ```
