@@ -19,3 +19,10 @@ Prerequisites
   * Can be discovered with `net share`
 * The account running psexec must have admin access on the remote system.
 * TCP port 445 (SMB) must be accessible between the two systems.
+
+Syntax Reference
+
+* `\\computer[,comp2,comp3,etc | @file` - Sets the target remote computer. Can give a list.
+  * `@file` - Specifies a text file that contains a target computer per line.
+* `-u <user>` - Specifies a user for authentication. Use domain\\user for a domain account.
+* `p <pass>` - Password for the `-u` account.
