@@ -32,10 +32,7 @@ sudo apt install openvpn3
 
 <details>
 <summary>CA Cert Generation</summary>
-
-Setup the OpenVPN Server
-
-* With openvpn and easy-rsa installed
+This gets done on the device that is going to be the openvpn server.
 
 ```
 make-cadir ~/openvpn-ca
@@ -51,24 +48,22 @@ cd ~/openvpn-ca
 ./easyrsa gen-req server nopass
 ./easyrsa sign-req server server
 
+# Generate client cert
+./easyrsa gen-req <client> nopass
+./easyrsa sign-req client <client>
+
 # Generate DH parameters
 ./easyrsa gen-dh
 
 # Generate TLS auth key
 openvpn --genkey secret ta.key
-
-ON other device install openvpn/easy-rsa
-make-cadir
-init-pki
-gen-req <entityname>
-copy .req over to CA server
-./easy-rsa import-req <path-to-req> <name>
-./easy-rsa sign-req client <name>
-Give crt and ca.crt to requestor.
 ```
 
-Copy certs to OpenVPN directory
+</details>
 
+<details>
+<summary>OpenVPN Server Creation</summary>
+Copy the certs to the OpenVPN server folder.
 ```
 sudo cp pki/ca.crt /etc/openvpn/server/ 
 sudo cp pki/private/server.key /etc/openvpn/server/ 
@@ -76,12 +71,11 @@ sudo cp pki/issued/server.crt /etc/openvpn/server/
 sudo cp pki/dh.pem /etc/openvpn/server/ 
 sudo cp ta.key /etc/openvpn/server/
 ```
-
 </details>
+
 
 <details>
 <summary>OpenVPN Configuration</summary>
-
 Create server config
 
 ```
