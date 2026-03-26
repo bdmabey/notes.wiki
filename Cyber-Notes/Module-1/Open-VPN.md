@@ -17,3 +17,16 @@ DISTRO=$(lsb_release -c -s)
 ```
 echo "deb [signed-by=/etc/apt/keyrings/openvpn.asc] https://packages.openvpn.net/openvpn3/debian $DISTRO main" | sudo tee /etc/apt/sources.list.d/openvpn-packages.list
 ```
+
+4. Fetch the latest package information
+
+```
+sudo apt update
+```
+
+5. Install the OpenVPN 3 package
+
+```
+sudo apt install openvpn3
+```
+
