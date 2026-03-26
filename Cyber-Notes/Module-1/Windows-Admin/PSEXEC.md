@@ -11,3 +11,11 @@ Key Characteristics
 * Can target multiple computers simultaneously.
 * Credentials are encrypted in transit.
 * Supports copying executables to the remote system before running them.
+
+Prerequisites
+
+* File and Print Sharing must be enabled.
+* The default Admin$ share must exist on the remote system.
+  * Can be discovered with `net share`
+* The account running psexec must have admin access on the remote system.
+* TCP port 445 (SMB) must be accessible between the two systems.
