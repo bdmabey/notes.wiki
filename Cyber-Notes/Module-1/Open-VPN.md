@@ -32,8 +32,7 @@ sudo apt install openvpn3
 
 <details>
 <summary>CA Cert Generation</summary>
-
- This gets done on the device that is going to be the openvpn server.
+This gets done on the device that is going to be the openvpn server.
 
 ```
 make-cadir ~/openvpn-ca
@@ -64,25 +63,23 @@ openvpn --genkey secret ta.key
 
 <details>
 <summary>OpenVPN Server Creation</summary>
- Copy the certs to the OpenVPN server folder. 
 
-``` sudo cp pki/ca.crt /etc/openvpn/server/ 
+ Copy the certs to the OpenVPN server folder.
+
+```sudo:cp pki/ca.crt /etc/openvpn/server/
 sudo cp pki/private/server.key /etc/openvpn/server/ 
 sudo cp pki/issued/server.crt /etc/openvpn/server/ 
 sudo cp pki/dh.pem /etc/openvpn/server/ 
 sudo cp ta.key /etc/openvpn/server/ 
 ```
 
-</details>
-
-<details>
-<summary>OpenVPN Configuration</summary>
-
- Create server config
+Create the server configuration
 
 ```
 sudo nano /etc/openvpn/server/server.conf
 ```
+
+Put the following:
 
 ```
 port 1194
@@ -103,18 +100,23 @@ status /var/log/openvpn/openvpn-status.log
 verb 3
 ```
 
-Enable the Openvpn service
+Enable the OpenVPN service
 
 ```
 sudo systemctl enable --now openvpn-server@server
 ```
 
-Enable IP forwarding
+Enable IP Forwarding
 
 ```
 sudo sysctl -w net.ipv4.ip_forward=1
 echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf
 ```
+
+</details>
+
+<details>
+<summary>OpenVPN Configuration</summary>
 
 Client setup Transfer certs to client
 
@@ -122,6 +124,7 @@ Client setup Transfer certs to client
 need server ca.crt
 need ta.key
 need client.crt
+need client.key
 ```
 
 Create client config
