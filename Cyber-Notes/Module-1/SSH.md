@@ -68,4 +68,7 @@ Host <Host to Jump to>
   HostName <IP>
   User <user>
   ProxyJump <Jump-server>
+
+Can also be done in cli.
+ssh -J <jump-server> <endpoint>
 ```
