@@ -134,7 +134,7 @@
 #### Changing the Default Policy
 
 * By default all chains accept all traffic.
-* We can change this with `-P` 
+* We can change this with `-P`
   * `sudo iptables -P INPUT DROP`
   * Changes the INPUT chain to drop by default.
 
@@ -150,3 +150,32 @@
     * This would block 8.8.8.8 when you are on wifi.
 
 #### Negating Conditions
+
+* Within iptables there also lays the ability to negate portions of the command.
+* `sudo iptables -A INPUT -p tcp -m multiport ! --dports 22,80,443 -j DROP`
+  * This would input a rule that drops all TCP traffic except for traffic going through ports 22, 80, and 443.
+
+#### Blocking invalid TCP packets with TCP module
+
+* Within the TCP module there is a flag, `--tcp-flags` that you can use to check individual TCP flags.
+* This command takes in a `MASK` and a set of `compared flags`
+* The `mask` sets the flags that should be checked.
+* `compared flags` selects the flags that should be set in the packet.
+* To block Christmas tree packets:
+  * `sudo iptables -A INPUT -p tcp -m tcp --tcp-flags ALL FIN,PSH,URG -j DROP` 
+
+#### Limiting Packets
+
+* `sudo iptables -A INPUT -p icmp -m limit --limit 1/sec --limit-burst 1 -j ACCEPT`
+  * This would accept ICMP at a rate of 1/sec.
+  * This rule would trigger after 1 packet.
+  * After limit goes over it will move on to the following rules.
+    * Very important to either have default drop or a drop rule for the traffic specified.
+
+#### Per IP Packet: Recent Module
+
+* `sudo iptables -A INPUT -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m recent --set --name SSHLIMIT --rsource`
+  * This will add the source IP to the list that the recent modue maintains. If the IP is already on this list then the entry for this IP is updated.
+* `sudo iptables -A INPUT -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m recent --set --name SSHLIMIT --update --seconds 180 --hitcount 5 --name SSH --rsource -j DROP`
+  * This line checks whether the counter for that IP has hit 5 within 180 seconds.
+  * If it has we drop the packet.
