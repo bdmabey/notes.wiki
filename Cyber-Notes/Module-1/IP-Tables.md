@@ -162,7 +162,7 @@
 * The `mask` sets the flags that should be checked.
 * `compared flags` selects the flags that should be set in the packet.
 * To block Christmas tree packets:
-  * `sudo iptables -A INPUT -p tcp -m tcp --tcp-flags ALL FIN,PSH,URG -j DROP` 
+  * `sudo iptables -A INPUT -p tcp -m tcp --tcp-flags ALL FIN,PSH,URG -j DROP`
 
 #### Limiting Packets
 
@@ -179,3 +179,30 @@
 * `sudo iptables -A INPUT -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m recent --set --name SSHLIMIT --update --seconds 180 --hitcount 5 --name SSH --rsource -j DROP`
   * This line checks whether the counter for that IP has hit 5 within 180 seconds.
   * If it has we drop the packet.
+
+#### Owner Module
+
+* It is possible to block traffic per user.
+* `sudo iptables -A OUTPUT -d 8.8.8.8 -m owner --uid-owner bobby -j DROP`
+  * This would drop bobby's traffic to 8.8.8.8.
+* Owner only works on OUTPUT and POSTROUTING chains
+
+#### Custom Chains
+
+* Making a custom chain is handy for complex processing.
+* `sudo iptables -N ssh-rules`
+  * This creates a new chain named `ssh-rules`
+* We can add rules to this chain. We can do pretty much anything here. Custom chains lack a default policy so ensure you add one.
+
+```
+iptables -A ssh-rules -s 18.130.0.0/16 -j ACCEPT
+iptables -A ssh-rules -s 18.11.0.0/16 -j ACCEPT
+iptables -A ssh-rules -j DROP
+```
+
+* Adds some rules to our new chain. Has a default drop at the end.
+* Now we need to add it to a chain.
+* `sudo iptables -A INPUT -p tcp -m tcp --dport 22 -j ssh-rules`
+  * Sends any tcp traffic on port 22 to the ssh-rules chain.
+
+#### Logging Packets
