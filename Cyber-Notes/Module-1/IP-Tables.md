@@ -206,3 +206,25 @@ iptables -A ssh-rules -j DROP
   * Sends any tcp traffic on port 22 to the ssh-rules chain.
 
 #### Logging Packets
+
+* All of the above has worked with **terminating** targets.
+* Logging packets is **non-terminating**.
+* It logs packets based off of the rule, the location of the log depends on the distribution.
+  * Usually in `/var/log/syslog` or `/var/log/messages`
+* Simply use `-j LOG` to log the packets.
+* You can add a prefix to make searching the logs easier
+  * `--log-prefix=iptables:`
+
+#### iptables-save & iptables-restore
+
+* You can save iptables by using: `iptables-save > <file>`
+  * This makes it easy to backup your rules.
+* You can restore via `iptables-restore < <file>` 
+  * This makes it easy to restore.
+  * Also makes it possible to edit your rules in a file and then restore them
+
+#### Preserving iptables across reboots
+
+* By default iptables is not persistent.
+* On RHEL/CentOS you can install `iptables-services`
+* On Ubuntu/Debian you can install `iptables-persistent`
