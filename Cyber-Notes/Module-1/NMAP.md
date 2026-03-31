@@ -91,3 +91,38 @@ There are two basic scan types that are mostly used within nmap.
 ## Timing and Hiding Scans
 
 #### Timing
+
+* Nmap adjusts timings automatically based on network speed and victim response times.
+* The timing parameter is `-T`
+  * `-T0` - Scan will wait about 5 minutes between each packet sent.
+  * `-T5` - Will basically map as fast as possible and may lose some information.
+
+#### Decoys
+
+* The `-D` option allows you to specify decoys.
+* This will make it seem like the decoys are doing to scan.
+* It does not hide your IP but makes it one of many that are supposedly scanning the victim.
+
+#### Turning off Ping
+
+* `-P0` - Turns off ICMP pings.
+* `-PT` - Turns on TCP ACK Pings
+  * You can specify a port after.
+* `-PS` - Sends TCP SYN packets.
+* `-PU` - Sends UDP Pings.
+
+#### Fragmenting
+
+* `-f` - Splits the IP packet into tiny fragments when used with `-sS, -sF, -sX, or -sN`
+
+### OS Fingerprinting
+
+* `-O` - Turns on nmap os fingerprinting system.
+* Used alongside `-v` you can gain information about os and TCP sequence generation.
+
+### Outputting Logs
+
+* `-oN` - Human readable.
+* `-oX` - XML
+* `-oG` - Grepable log.
+* `-oA` - All 3
