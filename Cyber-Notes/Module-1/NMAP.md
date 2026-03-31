@@ -31,4 +31,63 @@ There are two basic scan types that are mostly used within nmap.
 
 #### FIN, NULL, and Xmas Tree Scans \[-sF, -sN, -sX\]
 
-* 
+* These three scans can be beneficial because of the advances in modern firewalls.
+* Each scan type refers to the flag set in the TCP header.
+* The FIN scan sends a FIN flag, XMAS Tree sends FIN, URG, and PUSH flags, and NULL sends no flags.
+* These scans can be more difficult to detect or get logged than SYN scans.
+
+#### Ping Scan \[-sP\]
+
+* This scan lists the hosts that respond to ping. Helps in discovering what is online.
+* Four methods exist within nmap to ping sweep.
+  * ICMP Echo Request - Looks for a reply.
+    * If there is no reply nmap will try a **TCP Ping**.
+      * A **TCP Ping** sends either a SYN or ACK to any port. If RST, or SYN/ACK, is returned then the host is online.
+* When you run as root the default is to use the ICMP/ACK methods.
+  * None root will use the connect() method.
+* The icmp scan type can be disabled with `-P0`
+
+#### UDP Scan \[-sU\]
+
+* This scan type sends a 0-byte UDP packet to each target port.
+* Receipt of an ICMP Port Unreachable message signifies the port is closed, otherwise it is assumed open.
+* One major problem is that a firewall could block outgoing ICMP messages.
+  * This would cause false positives in the report.
+* Another disadvantage is the speed of UDP scanning.
+  * Most systems limit how many/often ICMP messages can be sent.
+
+#### IP Protocol Scans \[-sO\]
+
+* Attempts to determine what protocol is being used.
+* Nmap sends a raw IP packet without any protocol header.
+  * ICMP Protocol Unreachable - no protocol is in use, otherwise assumed open.
+
+#### Idle Scanning \[-sI\]
+
+* This is an advanced, highly stealthed technique. No packets are sent to the target from the scanning machine.
+* Need to use a zombie host for this scan.
+* Basically utilizes the zombie to send the packets. Based off of the IPID we can tell if a port is open or not.
+
+#### Version Detection \[-sV\]
+
+* Version detection collects information about the service running on an open port.
+* This information can be crucial to an attack.
+
+#### ACK Scan \[-sA\]
+
+* Usually used to map firewall rulesets and distinguish between stateful/stateless firewalls.
+* Sends a ACK packet to the host.
+  * If a RST comes back the port is classified **unfiltered**.
+  * If nothing comes back it is said to be filtered.
+* This scan should be used in conjunction with other scans to gain more information about firewalls.
+
+#### Window Scan, RPC Scan, List Scan \[-sW, -sR, -sL\]
+
+* The TCP Window scan is similar to the ACK scan but can sometimes detect open ports.
+* RPC Scans can be used in conjunction with any other scan type.
+  * Tries to determine if an open TCP/UDP port is an RPC service.
+* List Scanning simply prints a list of IPs and names without actually pinging/scanning the hosts.
+
+## Timing and Hiding Scans
+
+#### Timing
