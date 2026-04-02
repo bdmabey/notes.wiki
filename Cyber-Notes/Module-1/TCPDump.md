@@ -49,3 +49,20 @@
   * Filters via source host.
 * `tcpdump dst port <port>`
   * Filters by destination port.
+
+#### Filter by Network
+
+* `tcpdump net 192.168.1.0/24`
+  * Filters by a network.
+
+### Save/Read Captured Traffic
+
+#### Save
+
+* `tcpdump -w cap.pcap -i eth0`
+  * Save captured traffic on eth0 to cap.pcap.
+
+#### Read
+
+* `tcpdump -r cap.pcap`
+  * Reads the captured traffic.
