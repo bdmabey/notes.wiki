@@ -66,3 +66,11 @@
 
 * `tcpdump -r cap.pcap`
   * Reads the captured traffic.
+
+## Output Formatting
+
+* `-n` - Don't resolve hostnames.
+* `-nn` - Don't resolve hostnames or ports.
+* `-A` - Show packet contents in ASCII
+* `-X` - Show packet contents in ASCII & HEX
+* `-tttt` - Show human readable timestamps.
