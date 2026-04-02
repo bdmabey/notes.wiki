@@ -126,3 +126,8 @@ There are two basic scan types that are mostly used within nmap.
 * `-oX` - XML
 * `-oG` - Grepable log.
 * `-oA` - All 3
+
+## NSE (nmap Scripting Engine)
+
+* `sC` - Performs a script scan using the default set of scripts.
+  * Equivalent to `--scripts=default`
