@@ -122,3 +122,27 @@
 * It can be quite difficult to detect/trace.
 
 ## Basic Commands
+
+* First get into the console by running `msfconsole`
+  * You should see something like: `msf >`
+  * You can run regular terminal commands from here as well.
+* `help` - Lists commands that you can use and helpful descriptions.
+* `show` - Lists the modules you currently have.
+  * `-h` - Shows the help for the command.
+  * `<module>` - Shows the available modules for that module.
+* `search` - Searches for the keyword you typed.
+  * It will also show `date, rank, check, and desc.`
+    * Rank - How reliable the exploit is.
+    * Check - Allows you to see if the exploit will work before running it.
+* `use` - After you've chosen your module you can use it with this command.
+  * You can either select the name or the number of the module in the search.
+* `info` - With a module selected you can run this to see more information.
+  * Also specifies options to use the module.
+* `options` - This will show the options that you will need to specify.
+  * There are also options for the payload.
+* `set` - Sets the given option to the value given.
+  * You can see this update in `options`
+* `set payload` - Used to set the payload for the exploit.
+  * When you run `search payloads` you will only see payloads available to that exploit.
+* `check` - If available to the exploit this will check if the target is vulnerable.
+* 
