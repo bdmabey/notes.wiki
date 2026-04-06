@@ -145,4 +145,23 @@
 * `set payload` - Used to set the payload for the exploit.
   * When you run `search payloads` you will only see payloads available to that exploit.
 * `check` - If available to the exploit this will check if the target is vulnerable.
+* `exploit` - Runs the exploit.
+* `background` - If you are in an interactive shell then this will background the connection.
+* `sessions` - Shows active sessions.
+  * `-i` - Connects to a session.
+
+## Meterpreter
+
+* Meterpreter is a payload that gives an interactive shell that attackers may use and execute code on a target.
+* It uses in-memory DLL injection.
+* We can attempt to upgrade a session via: `sessions -u <session>`
+* `search -f` - Searches for a file on the target system.
+* `download <path>` - Downloads a file.
+* `shell` - Enters the shell of the system.
+* `getpid` - Shows the process that contains the meterpreter.
+* `migrate` - moves the meterpreter onto another process (windows)
+* `keyscan_start` - Starts keystroke logging.
+* `keyscan_dump` - Dumps keyscans.
+* `run persistence` - Runs persistence scripts. (Windows)
+  * For a linux device one method is to create a crontab.
 * 
