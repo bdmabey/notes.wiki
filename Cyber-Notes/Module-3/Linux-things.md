@@ -150,3 +150,45 @@ mkdir /tmp/escape
 chroot /tmp/escape
 cd ../../../
 ```
+
+### Python virtual environments
+
+* Creation:
+  * `python3 -m venv <name>`
+* Why:
+  * Protect system python modules.
+  * Conflicting dependencies. (project A needs 2.8 and project B needs 2.5)
+
+### Parted/gparted
+
+* parted/gparted are tools to manage disk partition tables and partitions.
+  * parted is cli
+  * gparted is a gui frontend
+* parted non-interactive mode:
+  * `-l` - Lists all disks and their partition layouts
+  * `sudo parted -s /dev/sdb mklabel gpt` - Creates a new GPT partition table.
+  * `sudo parted -s /dev/sdb mkpart primary ext4 1MiB 100%` - Creates a new partition that uses the whole disk.
+* parted interactive mode:
+  * `mklabel gpt` - Makes a new GPT partition table.
+  * `mkpart primary ext4 1MiB 20GiB` - Creates a 20GB EXT4 Partition starting at 1MB offset
+  * `mkpart primary linux-swap 20GiB 24GiB` - Creates a 4GB swap partition.
+  * `mkpart primary ext4 24GiB 100%` - Fills remaining space with a third partition
+
+### /etc/fstab
+
+* system config file that defines which filesystems get mounted at boot.
+* Every line describes one mount.
+
+### Mounting ISO
+
+* `for iso in $(find -name "*.iso" -type f); do sudo mkdir -p /mnt/iso/$(basename "$iso" .iso) && sudo mount -o loop $iso /mnt/iso/$(basename "$iso" .iso); done`
+
+### fsck
+
+* Checks and repairs filesystems.
+* Can't be run on a mounted filesystem.
+* `sudo fsck /dev/sdb1` - checks /dev/sdb1 for errors
+  * `-y` - Answers yes to all prompts - Auto repair
+  * `-n` - Dry run
+  * `-f` - Force check even if it appears clean
+  * `-A` - Check all listed in /etc/fstab
