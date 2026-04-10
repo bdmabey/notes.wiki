@@ -6,12 +6,12 @@
   * `-d` - dead processes
   * `-u` - Shows all logged in users with idle time.
   * Some similar commands are:
-    * `w` -  Similar to `who` but more detailed.
+    * `w` - Similar to `who` but more detailed.
     * `whoami` - Shows your own username.
     * `last` - Shows users that have ever logged in and when.
 * `lsof` - Shows a list of open files.
-  *  `-i` - Shows the open network connections only.
-    * `:port` - Shows for a specific port.
+  * `-i` - Shows the open network connections only.
+  * `:port` - Shows for a specific port.
   * `+D` - Shows open files in a directory.
   * `-u` - Shows the files open by a specific user.
 
@@ -28,4 +28,52 @@
   * `purge` - Removes a package and config files.
   * `search` - Searches for a package.
   * `show` - Shows a packages info.
+  * `list` - Shows installed packages.
+* `yum`
+  * `update` - Update all packages.
+  * `install` - Installs a package.
+    * `--downloadonly` - Only downloads the package.
+    * `--downloaddir=<path>` - Specifies download path.
+  * `remove` - Removes a package.
+  * `search` - Searches for a package.
+  * `info` - Shows package info.
+  * `list` - List installed packages.
+* `dpkg`
+  * dpkg is a low level package manager.
+  * apt uses dpk under the hood. Apt also handles dependencies, dpkg does not.
+  * `dpkg -i <.deb>` - Installs a .deb file.
+    * `-P` - Removes a package and its config files.
+    * `-r` - Removes a package.
+    * `-l` - Lists all installed packages.
+    * `-L` - Lists all files installed by a package.
+    * `-S` - Find which package owns a file.
+    * `-s` - Shows package info.
+    * `-x` - Extract a .deb without installing.
+* `rpm` - How to install an rpm.
+  * Use either `yum, dnf, rpm`
+    * `yum` - Handles dependencies
+      * `sudo yum localinstall package.rpm`
+    * `dnf` - Handles dependencies
+      * `sudo dnf install package.rpm`
+    * `rpm`
+      * `-i` - install
+      * `-Uvh` - Upgrade existing package.
+      * `-e` - Remove package.
+      * `-qa` - Query installed packages.
+      * `-ql` - Shows files installed by a package.
+      * `-qi` - Shows package info.
+      * `-qf` - Sees what package owns a file.
+* `pip`
+  * Install pip first: `sudo apt install python3-pip -y`
+  * `pip3 install <package>`
+  * `pip3 install requests==2.28.0` - Install a specific version
+  * `pip3 install -r <.txt>` - Install from a requirements file.
+  * `pip3 uninstall` - uninstall
+  * `list` - Lists packages.
+  * `show` - Shows package info
+* `.whl` files
+  * .whl files are prebuilt python package libraries.
+  * Wheel is the modern standard for python packages.
+  * Much faster than building from source.
+  * `pip3 install package.whl` - Installs a .whl file.
   * 
