@@ -78,12 +78,37 @@
   * `pip3 install package.whl` - Installs a .whl file.
 * Repo Sources
   * apt
-    * Main Sources: `/etc/apt/sources.list.d/` 
+    * Main Sources: `/etc/apt/sources.list.d/`
     * New repo:
       * `sudo add-apt-repository ppa:example/ppa`
       * Or manually by adding it to `sources.list.d` folder.
   * yum
-    * Main Sources: `/etc/yum.repos.d` 
+    * Main Sources: `/etc/yum.repos.d`
     * Add a repo file to `yum.repos.d`
     * Edit via `sudo yum-config-manager --add-repo https://repo.com/yum`
+
+### Change boot order with grub
+
+```
+cat /etc/default/grub
+
+It will show GRUB_DEFAULT=0 most likely.
+Based on our grub configuration we can change the default.
+
+Easiest way to find options is:
+sudo grep -E "menuentry|submenu" /boot/grub/grub.cfg | cat -n
+
+This will show our boot options and a line number.
+We can change GRUB_DEFAULT to the corresponding number.
+OR we can change it to the name.
+```
+
+* After changes run either:
+  * `sudo update-grub`
+  * `sudo grub-mkconfig -o /boot/grub/grub.cfg`
+* We can also just boot into an entry on the next reboot only.
+  * `sudo grub-reboot <entry>`
+
+### Mounting remote drive from windows to linux
+
 * 
