@@ -72,3 +72,10 @@ Host <Host to Jump to>
 Can also be done in cli.
 ssh -J <jump-server> <endpoint>
 ```
+
+### Non-Standard Port
+
+* `-p` - Specifies what port to connect to.
+* On the server side we need to change the port is listens to.
+  * `sudo nano /etc/ssh/sshd_config`
+  * Change to `Port <123>`
