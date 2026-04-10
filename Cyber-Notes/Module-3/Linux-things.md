@@ -111,4 +111,42 @@ OR we can change it to the name.
 
 ### Mounting remote drive from windows to linux
 
-* 
+```
+We can do this via cifs
+
+sudo apt install cifs-utils -y
+sudo mount -t cifs //windows-ip/share /mnt/windows -o username=<user>,password=<pass>
+
+sudo mount -t cifs //192.168.1.101/sharename /mnt/windows-share \
+  -o username=Administrator,password=Password123,vers=3.0,\
+uid=$(id -u),gid=$(id -g),file_mode=0777,dir_mode=0777
+```
+
+### 
+
+### Chroot
+
+* chroot = changeroot
+* Changes the apparent root directory for a process.
+* Processes can't see or access anything outside of the "chroot jail"
+
+```
+# Basic chroot
+sudo chroot /path/to/newroot
+
+# Run specific command in chroot
+sudo chroot /path/to/newroot /bin/bash
+
+# Run as specific user
+sudo chroot --userspec=username:group /path/to/newroot /bin/bash
+```
+
+This can be useful for system recovery, security isolation, testing software.
+
+If you find yourself in a chroot jail and you are root you can potentially escape.
+
+```
+mkdir /tmp/escape
+chroot /tmp/escape
+cd ../../../
+```
