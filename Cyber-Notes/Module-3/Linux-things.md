@@ -76,4 +76,14 @@
   * Wheel is the modern standard for python packages.
   * Much faster than building from source.
   * `pip3 install package.whl` - Installs a .whl file.
-  * 
+* Repo Sources
+  * apt
+    * Main Sources: `/etc/apt/sources.list.d/` 
+    * New repo:
+      * `sudo add-apt-repository ppa:example/ppa`
+      * Or manually by adding it to `sources.list.d` folder.
+  * yum
+    * Main Sources: `/etc/yum.repos.d` 
+    * Add a repo file to `yum.repos.d`
+    * Edit via `sudo yum-config-manager --add-repo https://repo.com/yum`
+* 
