@@ -192,3 +192,11 @@ cd ../../../
   * `-n` - Dry run
   * `-f` - Force check even if it appears clean
   * `-A` - Check all listed in /etc/fstab
+
+### SCP
+
+* `-r` - Copy entire directory
+* `-P` - scp over a specific port.
+* ipv6 can be done with the address in brackets
+  * `scp /file root@[fe80::c251]:/dest`
+* 
