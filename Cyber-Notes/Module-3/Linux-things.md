@@ -199,4 +199,25 @@ cd ../../../
 * `-P` - scp over a specific port.
 * ipv6 can be done with the address in brackets
   * `scp /file root@[fe80::c251]:/dest`
-* 
+
+### Man pages and locating binaries
+
+* `man` is basically documentation for a command.
+* `which -a` - Shows all instances of a command.
+  * For instance, `which -a python3` would probably show something in `/usr/bin and /bin/`
+* `whereis` - Shows where a command is located, it’s configuration files, and the manual.
+* `whatis` - Shows all available man pages for a command as some have multiple layers.
+
+### Viewing system resources
+
+* `top` - Built in process monitor.
+  * %cpus
+    * us - User processes.
+    * sy - System processes.
+    * id - idle.
+    * wa - I/O wait. High means waiting on storage.
+    * st - Steal time, time the hypervisor took to serve other guests.
+* `htop`- htop is basically just top but with a usable interface.
+  * Shows the command ran better imo.
+* `ps` - process snapshot.
+  * `aux` - shows all processes, full format.
