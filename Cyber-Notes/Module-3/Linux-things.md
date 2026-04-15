@@ -203,6 +203,16 @@ cd ../../../
 ### Man pages and locating binaries
 
 * `man` is basically documentation for a command.
+  * There are different levels of man pages.
+    * 1 - User commands
+    * 2 - System calls
+    * 3 - Library functions
+    * 4 - Special files
+    * 5 - File Formats and config files
+    * 6 - Games
+    * 7 - Miscellaneous
+    * 8 - System admin commands
+    * 9 - Kernel routines
 * `which -a` - Shows all instances of a command.
   * For instance, `which -a python3` would probably show something in `/usr/bin and /bin/`
 * `whereis` - Shows where a command is located, it’s configuration files, and the manual.
