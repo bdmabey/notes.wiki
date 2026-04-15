@@ -29,3 +29,24 @@
 * Extended detection and response
   * Extends EDR by correlating data across endpoints.
   * XDR can help build a picture vs just one endpoint.
+
+## Detection Prevention
+
+### Living off the land (LOLBins)
+
+* Use legitimate system binaries instead of bringing your own tools.
+* lolbas-project.github.io - catalogs every windows binary that can be abused in this way.
+* [gtfobins.github.](http://gtfobins.github.com)io - Does the same but for linux.
+
+### Obfuscation & Encoding
+
+* Transform a payload so they don’t match a known signature.
+
+### Encrypted / Tunneled Communication
+
+* Hide C2 traffic inside legitimate-looking encrypted channels.
+* HTTPS C2 on port 443 is difficult to distinguish from legitimate traffic.
+
+### Process Injection & Hollowing
+
+* Inject malicious code into legitimate processes so it runs under a trusted name & PID.
