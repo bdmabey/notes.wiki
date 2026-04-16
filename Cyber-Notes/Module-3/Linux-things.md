@@ -231,3 +231,9 @@ cd ../../../
   * Shows the command ran better imo.
 * `ps` - process snapshot.
   * `aux` - shows all processes, full format.
+
+### Telnet
+
+* `telnet <ip> <port>`
+  * `telnet` - is the basic interface for the telnet protocol.
+  * Can be used for banner grabbing.
