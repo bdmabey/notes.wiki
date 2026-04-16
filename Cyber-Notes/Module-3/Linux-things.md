@@ -237,3 +237,72 @@ cd ../../../
 * `telnet <ip> <port>`
   * `telnet` - is the basic interface for the telnet protocol.
   * Can be used for banner grabbing.
+* Use cases:
+  * Port connectivity testing.
+  * Banner grabbing.
+  * Protocol debugging
+* Limitations
+  * No encryption
+  * No advanced features.
+  * Firewall/IDS visibility
+
+### Finding & Manipulating Files
+
+* `find` - Real-time file system search.
+  * Walks the file system and evaluates an expression against each file.
+  * `find <path> <criteria>`
+    *  `-name` - by name
+    * `-iname` - case-insensitive
+    * `-type` - By type
+      * f - file
+      * d - directory
+      * l - symlink
+      * b - block
+      * c - char
+    * `-size` - By  size
+      * \+ - larger than
+      * \- - less than
+    * `-mtime` - modification time
+    * `-amin` - By time since last accessed
+    * `-perm` - by permissions
+    * `-user` - by user
+    * `-group` - by group
+  * Actions can be applied to found files:
+    * `-delete` - Delete matching files
+    * `-exec` - Execute a command on matching files.
+* `cp` - Copy files & directories
+  * `-r` - recursive (required for directories.)
+  * `-p` - Preserve permissions, timestamps, and ownership.
+  * `-a` - Combines r & p and preserves symlinks
+  * `-n` - never overwrite
+* `locate` - Searches pre-built databases instead of walking file system. Dramatically faster than `find` for name-based searches but results are only as current as last db update.
+  * `-i` - case-insensitive
+  * `-c` - Count matches instead of listing.
+  * `-l` - limit results
+  * `-regex` - Regex matching.
+* `dd` - Copies data byte-by-byte at the block level. Used for disk imaging, creating files of specific sizes, and performance testing.
+  * `sudo dd if=<path_to_iso> of=<device> bs=4M status=progress conv=fsync`
+    * Creates a bootable USB from an ISO
+  * `if` - input file/device
+  * `of` - output file/device
+  * `bs` - Block size. Default is 512 bytes, which can be very slow. `4M` is a good default.
+  * `count` - Number of blocks to copy
+  * `status=progress` - show progress.
+  * `conv=fsync` - Sync to disk before finishing.
+  * `conv=noerror,sync` - Continue on read errors, pad with zeros.
+  * `skip / seek` - Skip input blocks, seek in output.
+* `grep` - Searches for patterns
+  * Options
+    * `-r` - Recursive search through a directory
+    * `-i` - case-insensitive
+    * `-n` - show line numbers
+    * `-rl` - Show only filenames containing matches.
+    * `-rL` - Show only filenames WITHOUT matches.
+    * `-c` - Count matches per file
+    * `-v` - Show lines not matching
+  * Context Lines:
+    * `-A <#>` - Show # lines after each match.
+    * `-B <#>` - Show # lines before each match.
+    * `-C <#>` - Show # lines before/after each match
+  * Extended regex
+    * `-E` - supports `+ ? | ()` without escaping.
