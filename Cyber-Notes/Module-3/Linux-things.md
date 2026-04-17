@@ -251,7 +251,7 @@ cd ../../../
 * `find` - Real-time file system search.
   * Walks the file system and evaluates an expression against each file.
   * `find <path> <criteria>`
-    *  `-name` - by name
+    * `-name` - by name
     * `-iname` - case-insensitive
     * `-type` - By type
       * f - file
@@ -259,7 +259,7 @@ cd ../../../
       * l - symlink
       * b - block
       * c - char
-    * `-size` - By  size
+    * `-size` - By size
       * \+ - larger than
       * \- - less than
     * `-mtime` - modification time
@@ -306,3 +306,57 @@ cd ../../../
     * `-C <#>` - Show # lines before/after each match
   * Extended regex
     * `-E` - supports `+ ? | ()` without escaping.
+
+### Compression and Encryption Tools
+
+* `tar` - Archive creation and extraction
+  * `-c` - Create archive
+  * `-x` - Extract archive
+  * `-t` - List contents without extracting
+  * `-f` - Specify the archive filename
+  * `-v` - Verbose
+  * `-z` - gzip compression
+  * `-j` - bzip2 compression
+  * `-J` - xz compression
+  * `-p` - Preserve permissions
+  * `-h` - Follow symlinks and include target files instead of links.
+* `xz` - High-Ratio compression
+  * Uses the LZMA2 algorithm.
+  * `xz file.log`
+    * Compress a file
+    * Produces `file.log.xz`
+    * Replaces the original file
+  * `-k` - Keep the original
+  * `-d` - Decompress
+  * `-l` - show archive information
+  * `-1` - Fast compression
+  * `-9` - Maximum compressiom
+  * `-9e` - Extreme mode.
+* `7z` - High compression with native encryption
+  * `sudo apt install p7zip-full`
+  * `7z a <name> <folder>`
+    * `a` - Add files to archive
+    * `b` - benchmark
+    * `d` - delete files from archive
+    * `x` - extract files keeping directory structure.
+    * `e` - extract files without directory names.
+    * `-p` - Encrypts with a password
+    * `-mx` - Compression level.
+* `bzip2 (bz,bz2)` Middle-ground compression
+  * Better than gzip, worse than xz.
+  * `bzip2 file.log`
+    * Replaces file.
+  * `-k` - Keep original
+  * `-1` - Fast compression
+  * `-9` - max compression
+  * `-d` - decompress
+  * `-t` - test integrity
+* `gzip` - Fast universal compression
+  * Has the same flags as bzip
+* `zip/unzip` - Cross-platform archive
+  * `sudo apt install zip unzip`
+  * `zip archive <file> <file>...`
+    * `-r` - recursive, zip a directory.
+    * `-9` - max compression
+    * `-u` - Update existing archive.
+    * `-e` - Prompt for password
