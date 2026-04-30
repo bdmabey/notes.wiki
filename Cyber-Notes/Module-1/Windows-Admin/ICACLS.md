@@ -20,7 +20,7 @@ ICACLS
   * `/verify` - Finds all files with ACLs that are not in canonical order or whose ACL lengths are inconsistent with their ACE counts. Helps detect corruption in security descriptors.
     * `icacls <directory | file> /verify`
   * `/reset` - Replaces the DACL on matching files with the default inherited ACL from the parent. Strips all explicit permissions and re-enables inheritance.
-    * `icacles <directory/<files> /reset`
+    * `icacls <directory/<files> /reset`
   * `/grant | /grant:r` - Grants specified access rights to a user/group. Without :r, the new perms are added to existing explicit permissions for that SID. With :r, the new permissions replace all previously granted explicit permissions for that SID.
     * `icacls <directory | file> /grant <user | group>:<perms>`
     * `icacls <directory | file> /grant:r <user | group>:<perms>`
@@ -34,12 +34,12 @@ ICACLS
       * `M` - Medium integrity - default level for standard user processes.
       * `H` - High integrity - elevated/admin processes.
   * `/substitute` - Replaces an old SID with a new SID. Commonly used during domain migrations when user/groups change.
-    * `icacls <dir | file> /substitute <SID>` 
+    * `icacls <dir | file> /substitute <SID>`
   * `/inheritancelevel` - Controls how permission inheritance behaves on a file/folder.
     * `icacls <dir | file> /inheritancelevel:<e | d | r>`
       * `e` - Enable inheritance - The object inherits perms from parent
       * `d` - Disable inheritance and copy - stops inheriting but converts inherited ACEs to explicit entries.
-      * `r`  - Disable inheritance and remove - stops inheriting and deletes all inherited ACEs
+      * `r` - Disable inheritance and remove - stops inheriting and deletes all inherited ACEs
 * Permission Codes Reference
   * Basic (Simple) Permissions
     * `N` - No access - Removes all perms for SID
@@ -77,7 +77,7 @@ ICACLS
     * `(IO)` - Inherit Only - The ACE applies only to child objects, not the folder itself.
     * `(NP)` - No Propagate - Inheritance stops after one level - no grandchild objects.
 * ACE Canonical Order
-  * 1) Explicit Denials.
-  * 2) Explicit Grants.
-  * 3) Inherited Denials
-  * 4) Inherited Grants.
+  * Explicit Denials.
+  * Explicit Grants.
+  * Inherited Denials
+  * Inherited Grants.
