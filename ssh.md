@@ -15,7 +15,7 @@
 
 ## SSH Tunneling Setup
 
-![ssh-tunnels.png](uploads/a53d0d36f81c7c0c05bf56dfda4402eb/ssh-tunnels.png){width="900" height="573"}
+<img width="4196" height="2671" alt="ssh-tunnels" src="https://github.com/user-attachments/assets/f877e18f-4686-4fe2-acea-20575a786796" />
 
 #### Local Forwarding
 
