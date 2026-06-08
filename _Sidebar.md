@@ -15,5 +15,15 @@
 * [SSH](ssh)
 * [tcpdump](tcpdump)
 * [TMUX](tmux)
-* [Windows Admin](windows-admin)
 * [Wireguard](wireguard)
+### Module 2
+* [Cyber Kill Chain](cyberkillchain)
+* [DevOps](devops)
+* [Enumeration](enumeration)
+* [Exploitation Tools](exploit)
+* [Network Devices](netdev)
+* [Pivoting & Tunneling](pivot)
+* [Sources](sources)
+### Module 3
+* [Linux Things](linux)
+* [Netstat & ss](netstat)
