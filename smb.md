@@ -1,13 +1,76 @@
-<div class="markdown-heading" style="box-sizing: border-box; margin-top: 0px !important; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h1 class="heading-element" style="box-sizing: border-box; margin-top: 0px !important; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; font-size: 2em; font-weight: 600; line-height: 1.25; border-bottom: 1px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">Windows Remote Execution Cheat Sheet</h1><a id="user-content-windows-remote-execution-cheat-sheet" class="anchor" aria-label="Permalink: Windows Remote Execution Cheat Sheet" href="https://github.com/cmears89/Notes/wiki/PSEXEC-SMB-DCOM-Cheat#windows-remote-execution-cheat-sheet" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: underline; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 25.2969px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><div class="markdown-heading" style="box-sizing: border-box; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h2 class="heading-element" style="box-sizing: border-box; margin-top: 24px; margin-bottom: 16px; font-size: 1.5em; font-weight: 600; line-height: 1.25; border-bottom: 1px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">1. PsExec</h2><a id="user-content-1-psexec" class="anchor" aria-label="Permalink: 1. PsExec" href="https://github.com/cmears89/Notes/wiki/PSEXEC-SMB-DCOM-Cheat#1-psexec" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: underline; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 19.0938px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><p style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: border-box; font-weight: 600;">PsExec</strong><span> </span>(Sysinternals) allows remote command execution over SMB.</p>
-Action | Command Example
--- | --
-Run command remotely | psexec \\TARGET cmd
-Run as SYSTEM | psexec -s \\TARGET cmd
-Run interactively | psexec -i \\TARGET cmd
-Run with alternate credentials | psexec \\TARGET -u USER -p PASS cmd
-Run command and get output | psexec \\TARGET cmd /c "whoami"
-Copy executable and run | psexec \\TARGET -c mytool.exe
-Run PowerShell remotely | psexec \\TARGET powershell
-Run on multiple computers | psexec @computers.txt cmd
+# Windows Remote Execution Cheat Sheet
 
-<p style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: border-box; font-weight: 600;">Notes:</strong></p><ul style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; padding-left: 2em; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li style="box-sizing: border-box;">DCOM typically uses ports 135 (RPC), dynamic high ports, and WMI.</li><li style="box-sizing: border-box; margin-top: 0.25em;">May require firewall changes and admin rights.</li><li style="box-sizing: border-box; margin-top: 0.25em;">PowerShell Remoting (<code style="box-sizing: border-box; font-family: &quot;Monaspace Neon&quot;, ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">Enable-PSRemoting</code>) is also DCOM-based.</li></ul>
+## 1. PsExec
+
+**PsExec** (Sysinternals) allows remote command execution over SMB.
+
+| Action                         | Command Example                                  |
+|---------------------------------|--------------------------------------------------|
+| Run command remotely            | `psexec \\TARGET cmd`                            |
+| Run as SYSTEM                  | `psexec -s \\TARGET cmd`                         |
+| Run interactively               | `psexec -i \\TARGET cmd`                         |
+| Run with alternate credentials  | `psexec \\TARGET -u USER -p PASS cmd`            |
+| Run command and get output      | `psexec \\TARGET cmd /c "whoami"`                |
+| Copy executable and run         | `psexec \\TARGET -c mytool.exe`                  |
+| Run PowerShell remotely         | `psexec \\TARGET powershell`                     |
+| Run on multiple computers       | `psexec @computers.txt cmd`                      |
+
+**Useful Flags:**
+- `-s` : Run as SYSTEM
+- `-i` : Run interactively
+- `-d` : Don't wait for process to finish
+- `-u USER` : Specify username
+- `-p PASS` : Specify password
+- `-c` : Copy specified executable
+
+---
+
+## 2. SMB (Server Message Block)
+
+**SMB** is used for file sharing, authentication, and remote management.
+
+| Action                         | Command Example                                  |
+|---------------------------------|--------------------------------------------------|
+| List shares (Windows)           | `net view \\TARGET`                              |
+| List shares (Linux)             | `smbclient -L //TARGET -U USER`                  |
+| Connect to SMB share (Windows)  | `net use Z: \\TARGET\share /user:USER PASS`      |
+| Connect to SMB share (Linux)    | `smbclient //TARGET/share -U USER`               |
+| Mount SMB share (Linux)         | `mount -t cifs //TARGET/share /mnt/share -o username=USER,password=PASS` |
+| Download file with smbclient    | `smbclient //TARGET/share -U USER -c 'get filename'` |
+| Upload file with smbclient      | `smbclient //TARGET/share -U USER -c 'put file'` |
+| Enumerate users (enum4linux)    | `enum4linux -U TARGET`                           |
+| Enumerate shares (smbmap)       | `smbmap -H TARGET`                               |
+
+**Troubleshooting:**
+- Ensure SMB port (445) is open.
+- Use `smbstatus` on Linux to see active connections.
+- Use `nmap -p 445 --script=smb-enum-shares TARGET` for share enumeration.
+
+---
+
+## 3. DCOM (Distributed Component Object Model)
+
+**DCOM** enables remote execution of COM objects (often used for lateral movement).
+
+| Action                         | Command Example                                  |
+|---------------------------------|--------------------------------------------------|
+| List DCOM enabled services      | `wmic /node:TARGET service list brief`           |
+| Execute remote WMI command      | `wmic /node:TARGET /user:USER /password:PASS process call create "cmd.exe /c whoami"` |
+| Execute command via PowerShell  | `Invoke-WmiMethod -Class Win32_Process -Name Create -ArgumentList "cmd.exe /c whoami" -ComputerName TARGET -Credential (Get-Credential)` |
+| List remote processes           | `wmic /node:TARGET process list`                 |
+| Remote registry query           | `reg query \\TARGET\HKLM\SOFTWARE`               |
+| Remote service management       | `sc \\TARGET query`                              |
+
+**Notes:**
+- DCOM typically uses ports 135 (RPC), dynamic high ports, and WMI.
+- May require firewall changes and admin rights.
+- PowerShell Remoting (`Enable-PSRemoting`) is also DCOM-based.
+
+---
+
+## Resources
+
+- [PsExec Documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/psexec)
+- [SMB Protocol](https://docs.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview)
+- [DCOM Reference](https://learn.microsoft.com/en-us/windows/win32/com/distributed-component-object-model-dcom)
+- [WMIC Command Guide](https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic)
